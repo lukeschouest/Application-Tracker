@@ -3,5 +3,4 @@ CREATE TABLE job_applications (
     company text NOT NULL,
     position text NOT NULL,
     status text NOT NULL
-
-)
+);
