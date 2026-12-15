@@ -5,24 +5,25 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
-import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 public class ApplicationController {
 
-    private final ArrayList<JobApplication> applications = new ArrayList<>();
+    private final JobApplicationRepository repository;
 
+    public ApplicationController(JobApplicationRepository repository) {
+        this.repository = repository;
+    }
 
     @GetMapping("/applications")
-    public ArrayList<JobApplication> getApplication() {
-        return applications;
+    public List<JobApplication> getApplication() {
+        return repository.findAll();
     }
 
     @PostMapping("/applications")
     public JobApplication addApplication( @Valid @RequestBody JobApplication application) {
-        applications.add(application);
-
-        return application;
+        return repository.save(application);
     }
     
 }
