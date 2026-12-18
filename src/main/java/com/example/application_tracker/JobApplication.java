@@ -51,4 +51,8 @@ public class JobApplication {
     public Long getId() {
         return id;
     }
+
+    public void changeStatus(ApplicationStatus newStatus) {
+        this.status = newStatus;
+    }
 }
