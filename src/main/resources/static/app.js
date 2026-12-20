@@ -49,6 +49,31 @@ async function loadApplications() {
 
   for (const application of applications) {
     const item = document.createElement("li");
+    const statusSelect = document.createElement("select");
+
+    for (const option of statusInput.options) {
+      const copiedOption = option.cloneNode(true);
+      statusSelect.appendChild(copiedOption);
+    }
+
+    statusSelect.value = application.status;
+
+    statusSelect.addEventListener("change", async () => {
+      const response = await fetch(
+        "/applications/" + application.id + "/status",
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            status: statusSelect.value,
+          }),
+        },
+      );
+
+      console.log("Update status:", response.status);
+    });
 
     item.textContent =
       application.company +
@@ -56,6 +81,8 @@ async function loadApplications() {
       application.position +
       " - " +
       application.status;
+
+    item.appendChild(statusSelect);
 
     applicationlist.appendChild(item);
   }
