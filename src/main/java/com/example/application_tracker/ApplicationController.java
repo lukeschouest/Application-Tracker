@@ -10,8 +10,10 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
+import org.springframework.data.domain.Sort;
 import jakarta.validation.Valid;
 import java.util.List;
+
 
 @RestController
 public class ApplicationController {
@@ -24,7 +26,7 @@ public class ApplicationController {
 
     @GetMapping("/applications")
     public List<JobApplication> getApplication() {
-        return repository.findAll();
+        return repository.findAll(Sort.by("id").ascending());
     }
 
     @PostMapping("/applications")
