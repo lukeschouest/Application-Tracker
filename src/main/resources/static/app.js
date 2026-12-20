@@ -63,14 +63,25 @@ async function loadApplications() {
         return;
       }
 
-      const response = await fetch("applications/" + application.id, {
-        method: "DELETE",
-      });
+      deleteButton.disabled = true;
+      try {
+        const response = await fetch("/applications/" + application.id, {
+          method: "DELETE",
+        });
 
-      console.log("Delete.status:", response.status);
+        console.log("Delete.status:", response.status);
 
-      if (response.ok) {
-        await loadApplications();
+        if (response.ok) {
+          await loadApplications();
+        } else {
+          message.textContent = "Couldn't delete the application.";
+        }
+      } catch (error) {
+        message.textContent =
+          "Couldn't complete the request. Refresh to check the application.";
+        console.error(error);
+      } finally {
+        deleteButton.disabled = false;
       }
     });
 
