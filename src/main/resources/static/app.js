@@ -59,23 +59,36 @@ async function loadApplications() {
     statusSelect.value = application.status;
 
     statusSelect.addEventListener("change", async () => {
-      const response = await fetch(
-        "/applications/" + application.id + "/status",
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
+      statusSelect.disabled = true;
+
+      try {
+        const response = await fetch(
+          "/applications/" + application.id + "/status",
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              status: statusSelect.value,
+            }),
           },
-          body: JSON.stringify({
-            status: statusSelect.value,
-          }),
-        },
-      );
+        );
 
-      console.log("Update status:", response.status);
+        console.log("Update status:", response.status);
 
-      if (response.ok) {
-        await loadApplications();
+        if (response.ok) {
+          await loadApplications();
+        } else {
+          statusSelect.value = application.status;
+          message.textContent = "couldn't save the new status.";
+        }
+      } catch (error) {
+        statusSelect.value = application.status;
+        message.textContent = "Couldn't complete the status update.";
+        console.error(error);
+      } finally {
+        statusSelect.disabled = false;
       }
     });
 
