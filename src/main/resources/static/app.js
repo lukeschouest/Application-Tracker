@@ -50,6 +50,29 @@ async function loadApplications() {
   for (const application of applications) {
     const item = document.createElement("li");
     const statusSelect = document.createElement("select");
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", async () => {
+      const confirmed = window.confirm(
+        "Delete the application for " + application.company + "?",
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      const response = await fetch("applications/" + application.id, {
+        method: "DELETE",
+      });
+
+      console.log("Delete.status:", response.status);
+
+      if (response.ok) {
+        await loadApplications();
+      }
+    });
 
     for (const option of statusInput.options) {
       const copiedOption = option.cloneNode(true);
@@ -100,6 +123,8 @@ async function loadApplications() {
       application.status;
 
     item.appendChild(statusSelect);
+
+    item.appendChild(deleteButton);
 
     applicationlist.appendChild(item);
   }
