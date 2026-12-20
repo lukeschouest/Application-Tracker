@@ -49,10 +49,12 @@ async function loadApplications() {
 
   for (const application of applications) {
     const item = document.createElement("li");
+    item.className = "applicationItem";
     const statusSelect = document.createElement("select");
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
-    deleteButton.textContent = "Delete";
+    deleteButton.textContent = "🗑";
+    deleteButton.className = "deleteButton";
 
     deleteButton.addEventListener("click", async () => {
       const confirmed = window.confirm(
@@ -126,15 +128,17 @@ async function loadApplications() {
       }
     });
 
-    item.textContent =
-      application.company +
-      " - " +
-      application.position +
-      " - " +
-      application.status;
+    const companyText = document.createElement("span");
+    companyText.className = "applicationCompany";
+    companyText.textContent = application.company;
 
+    const positionText = document.createElement("span");
+    positionText.className = "application-position";
+    positionText.textContent = application.position;
+
+    item.appendChild(companyText);
+    item.appendChild(positionText);
     item.appendChild(statusSelect);
-
     item.appendChild(deleteButton);
 
     applicationlist.appendChild(item);

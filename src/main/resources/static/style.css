@@ -1,0 +1,42 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #212121;
+  color: #eeeeee;
+  max-width: 800px;
+  margin: 48px auto;
+  padding: 0 20px;
+}
+
+#application-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#application-form input,
+#application-form select,
+#application-form button {
+  padding: 10px 12px;
+  font-size: 16px;
+  border-radius: 6px;
+}
+
+.deleteButton {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 20px;
+}
+
+.deleteButton:hover {
+  background-color: #ff1807;
+}
+
+.applicationItem {
+  background-color: #2b2b2b;
+  padding: 16px;
+  border-radius: 8px;
+  list-style: none;
+}
