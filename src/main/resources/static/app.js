@@ -73,6 +73,10 @@ async function loadApplications() {
       );
 
       console.log("Update status:", response.status);
+
+      if (response.ok) {
+        await loadApplications();
+      }
     });
 
     item.textContent =
