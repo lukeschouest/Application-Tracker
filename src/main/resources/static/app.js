@@ -2,7 +2,7 @@ const form = document.getElementById("application-form");
 const companyInput = document.getElementById("company");
 const positionInput = document.getElementById("position");
 const statusInput = document.getElementById("status");
-const applicationlist = document.getElementById("application-list");
+const applicationList = document.getElementById("application-list");
 const message = document.getElementById("message");
 
 form.addEventListener("submit", async (Event) => {
@@ -45,12 +45,13 @@ async function loadApplications() {
 
   const applications = await response.json();
 
-  applicationlist.textContent = "";
+  applicationList.textContent = "";
 
   for (const application of applications) {
     const item = document.createElement("li");
     item.className = "applicationItem";
     const statusSelect = document.createElement("select");
+    statusSelect.className = "applicationStatus";
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.textContent = "🗑";
@@ -133,15 +134,20 @@ async function loadApplications() {
     companyText.textContent = application.company;
 
     const positionText = document.createElement("span");
-    positionText.className = "application-position";
+    positionText.className = "applicationPosition";
     positionText.textContent = application.position;
 
-    item.appendChild(companyText);
-    item.appendChild(positionText);
+    const details = document.createElement("div");
+    details.className = "applicationDetails";
+
+    details.appendChild(companyText);
+    details.appendChild(positionText);
+
+    item.appendChild(details);
     item.appendChild(statusSelect);
     item.appendChild(deleteButton);
 
-    applicationlist.appendChild(item);
+    applicationList.appendChild(item);
   }
 }
 
