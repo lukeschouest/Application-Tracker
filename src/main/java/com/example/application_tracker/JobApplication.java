@@ -19,6 +19,9 @@ public class JobApplication {
     @NotBlank (message = "position is required")
     private String position;
 
+    @NotBlank (message = "location is required")
+    private String location;
+
     @NotNull (message = "status is required")
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
@@ -30,9 +33,10 @@ public class JobApplication {
     protected JobApplication() {
     }
 
-    public JobApplication (String company, String position, ApplicationStatus status) {
+    public JobApplication (String company, String position, String location, ApplicationStatus status) {
         this.company = company;
         this.position = position;
+        this.location = location;
         this.status = status;
     }
 
@@ -42,6 +46,10 @@ public class JobApplication {
 
     public String getPosition() {
         return position;
+    }
+
+    public String getLocation() {
+        return location;
     }
 
     public ApplicationStatus getStatus() {
