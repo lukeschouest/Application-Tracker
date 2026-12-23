@@ -2,6 +2,7 @@ const form = document.getElementById("application-form");
 const companyInput = document.getElementById("company");
 const positionInput = document.getElementById("position");
 const statusInput = document.getElementById("status");
+const locationinput = document.getElementById("location");
 const applicationList = document.getElementById("application-list");
 const message = document.getElementById("message");
 
@@ -12,6 +13,7 @@ form.addEventListener("submit", async (Event) => {
     company: companyInput.value,
     position: positionInput.value,
     status: statusInput.value,
+    location: locationinput.value,
   };
 
   const json = JSON.stringify(application);
@@ -137,11 +139,16 @@ async function loadApplications() {
     positionText.className = "applicationPosition";
     positionText.textContent = application.position;
 
+    const locationText = document.createElement("span");
+    locationText.className = "applicationLocation";
+    locationText.textContent = application.location;
+
     const details = document.createElement("div");
     details.className = "applicationDetails";
 
     details.appendChild(companyText);
     details.appendChild(positionText);
+    details.appendChild(locationText);
 
     item.appendChild(details);
     item.appendChild(statusSelect);
