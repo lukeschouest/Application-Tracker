@@ -86,6 +86,11 @@ body {
   overflow-wrap: anywhere;
 }
 
+.applicationLocation {
+  font-size: 13px;
+  color: #aaaaaa;
+}
+
 .applicationStatus {
   background-color: #212121;
   color: #eeeeee;
@@ -102,4 +107,8 @@ body {
   gap: 4px;
   flex: 1;
   min-width: 0;
+}
+
+#myApplications {
+  text-align: center;
 }
