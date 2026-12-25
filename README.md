@@ -6,7 +6,7 @@ frontend–backend communication while creating a tool for my own job search.
 
 ## Preview
 
-![Application Tracker interface](docs\ApplicationTrackerScreenShot.png)
+![Application Tracker interface](docs/ApplicationTrackerScreenShot.png)
 
 ## Features
 
