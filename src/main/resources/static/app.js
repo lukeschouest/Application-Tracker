@@ -182,6 +182,7 @@ function enableInLineEditing(element, application, field) {
       }
 
       saving = true;
+      message.textContent = "";
 
       try {
         const newValue = input.value.trim();
