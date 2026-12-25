@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.data.domain.Sort;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -40,6 +41,17 @@ public class ApplicationController {
         .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Application not found"));
             
         application.changeStatus(request.getStatus());
+
+        return repository.save(application);
+    }
+
+    @PatchMapping("/applications/{id}")
+    public JobApplication updateApplication(@PathVariable("id") Long id, @Valid @RequestBody UpdateApplicationRequest request) {
+        JobApplication application = repository.findById(id)
+        .orElseThrow(() -> new ResponseStatusException(
+            HttpStatus.NOT_FOUND, "Application not found"));
+
+        application.changeCompany(request.getCompany());
 
         return repository.save(application);
     }

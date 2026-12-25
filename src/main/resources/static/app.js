@@ -135,6 +135,66 @@ async function loadApplications() {
     companyText.className = "applicationCompany";
     companyText.textContent = application.company;
 
+    companyText.addEventListener("click", () => {
+      const input = document.createElement("input");
+      input.type = "text";
+      input.value = application.company;
+
+      companyText.replaceWith(input);
+      input.focus();
+      input.select();
+
+      let cancelled = false;
+      let saving = false;
+
+      async function saveCompany() {
+        if (cancelled || saving) {
+          return;
+        }
+
+        saving = true;
+
+        try {
+          const newCompany = input.value.trim();
+
+          const response = await fetch("/applications/" + application.id, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              company: newCompany,
+            }),
+          });
+
+          if (response.ok) {
+            await loadApplications();
+          } else {
+            message.textContent = "Couldn't save the compnay name";
+          }
+        } catch (error) {
+          message.textContent = "Couldn't save edit";
+          console.error(error);
+        } finally {
+          saving = false;
+        }
+      }
+
+      input.addEventListener("keydown", async (event) => {
+        if (event.key === "Escape") {
+          cancelled = true;
+          input.replaceWith(companyText);
+        } else if (event.key === "Enter") {
+          event.preventDefault();
+          saveCompany();
+        }
+      });
+
+      input.addEventListener("blur", () => {
+        saveCompany();
+      });
+    });
+
     const positionText = document.createElement("span");
     positionText.className = "applicationPosition";
     positionText.textContent = application.position;
