@@ -164,8 +164,10 @@ async function loadApplications() {
 loadApplications();
 
 function enableInLineEditing(element, application, field) {
+  element.classList.add("editableField");
   element.addEventListener("click", () => {
     const input = document.createElement("input");
+    input.className = "inlineTextBox";
     input.type = "text";
     input.value = application[field];
 

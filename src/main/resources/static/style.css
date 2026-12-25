@@ -101,6 +101,10 @@ body {
   cursor: pointer;
 }
 
+.applicationStatus:hover {
+  background-color: #3a3a3a;
+}
+
 .applicationDetails {
   display: flex;
   flex-direction: column;
@@ -111,4 +115,24 @@ body {
 
 #myApplications {
   text-align: center;
+}
+
+.editableField {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.editableField:hover {
+  opacity: 0.6;
+}
+
+.inlineTextBox {
+  background-color: #212121;
+  color: #eeeeee;
+  border: 1px solid #555555;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
 }
