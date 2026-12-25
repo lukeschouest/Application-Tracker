@@ -134,74 +134,17 @@ async function loadApplications() {
     const companyText = document.createElement("span");
     companyText.className = "applicationCompany";
     companyText.textContent = application.company;
-
-    companyText.addEventListener("click", () => {
-      const input = document.createElement("input");
-      input.type = "text";
-      input.value = application.company;
-
-      companyText.replaceWith(input);
-      input.focus();
-      input.select();
-
-      let cancelled = false;
-      let saving = false;
-
-      async function saveCompany() {
-        if (cancelled || saving) {
-          return;
-        }
-
-        saving = true;
-
-        try {
-          const newCompany = input.value.trim();
-
-          const response = await fetch("/applications/" + application.id, {
-            method: "PATCH",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              company: newCompany,
-            }),
-          });
-
-          if (response.ok) {
-            await loadApplications();
-          } else {
-            message.textContent = "Couldn't save the compnay name";
-          }
-        } catch (error) {
-          message.textContent = "Couldn't save edit";
-          console.error(error);
-        } finally {
-          saving = false;
-        }
-      }
-
-      input.addEventListener("keydown", async (event) => {
-        if (event.key === "Escape") {
-          cancelled = true;
-          input.replaceWith(companyText);
-        } else if (event.key === "Enter") {
-          event.preventDefault();
-          saveCompany();
-        }
-      });
-
-      input.addEventListener("blur", () => {
-        saveCompany();
-      });
-    });
+    enableInLineEditing(companyText, application, "company");
 
     const positionText = document.createElement("span");
     positionText.className = "applicationPosition";
     positionText.textContent = application.position;
+    enableInLineEditing(positionText, application, "position");
 
     const locationText = document.createElement("span");
     locationText.className = "applicationLocation";
     locationText.textContent = application.location;
+    enableInLineEditing(locationText, application, "location");
 
     const details = document.createElement("div");
     details.className = "applicationDetails";
@@ -219,3 +162,65 @@ async function loadApplications() {
 }
 
 loadApplications();
+
+function enableInLineEditing(element, application, field) {
+  element.addEventListener("click", () => {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.value = application[field];
+
+    element.replaceWith(input);
+    input.focus();
+    input.select();
+
+    let cancelled = false;
+    let saving = false;
+
+    async function saveInlineEdit() {
+      if (cancelled || saving) {
+        return;
+      }
+
+      saving = true;
+
+      try {
+        const newValue = input.value.trim();
+
+        const response = await fetch("/applications/" + application.id, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            [field]: newValue,
+          }),
+        });
+
+        if (response.ok) {
+          await loadApplications();
+        } else {
+          message.textContent = "Couldn't save the edit";
+        }
+      } catch (error) {
+        message.textContent = "Couldn't save edit";
+        console.error(error);
+      } finally {
+        saving = false;
+      }
+    }
+
+    input.addEventListener("keydown", async (event) => {
+      if (event.key === "Escape") {
+        cancelled = true;
+        input.replaceWith(element);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        saveInlineEdit();
+      }
+    });
+
+    input.addEventListener("blur", () => {
+      saveInlineEdit();
+    });
+  });
+}

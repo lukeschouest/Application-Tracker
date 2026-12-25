@@ -44,9 +44,6 @@ public class JobApplication {
         return company;
     }
 
-    public void changeCompany(String newCompany) {
-        this.company = newCompany;
-    }
 
     public String getPosition() {
         return position;
@@ -66,5 +63,17 @@ public class JobApplication {
 
     public void changeStatus(ApplicationStatus newStatus) {
         this.status = newStatus;
+    }
+
+    public void changeCompany(String newCompany) {
+        this.company = newCompany;
+    }
+
+    public void changePosition(String newPosition) {
+        this.position = newPosition;
+    }
+
+    public void changeLocation(String newLocation) {
+        this.location = newLocation;
     }
 }

@@ -51,7 +51,17 @@ public class ApplicationController {
         .orElseThrow(() -> new ResponseStatusException(
             HttpStatus.NOT_FOUND, "Application not found"));
 
-        application.changeCompany(request.getCompany());
+        if (request.getCompany() != null) {
+            application.changeCompany(request.getCompany());
+        }
+
+        if (request.getPosition() != null) {
+            application.changePosition(request.getPosition());
+        }
+
+        if (request.getLocation() != null) {
+            application.changeLocation(request.getLocation());
+        }
 
         return repository.save(application);
     }
